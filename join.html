@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://*.goatcounter.com data:; connect-src 'self' https://abacus.jasoncameron.dev https://gc.zgo.at https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join In: Producers, Buyers, Partners and Licensing | Deserts to Grasslands</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<style>
+:root{
+  --brand-green:#1a9f66; --brand-green-bright:#0cc373; --brand-green-light:#8ff48e;
+  --brand-blue:#31a7ed; --brand-cyan:#52b5d4; --brand-yellow:#fdf650;
+  --brand-coral:#e07b5f; --brand-stone:#d8d8c8;
+  --ink:#3b2416; --paper:#d8d8c8; --fg:#3b2416;
+  --accent-text:#1a9f66;
+  --font-display:"Playfair Display",Georgia,serif;
+  --font-body:"Inter",-apple-system,"Segoe UI",sans-serif;
+  --radius:18px;
+  --shadow:0 20px 50px -24px rgba(92,58,40,.25);
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+em{font-style:normal;font-weight:700} i{font-style:normal} cite{font-style:normal}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--brand-stone);color:var(--fg);line-height:1.6;overflow-x:hidden}
+img{max-width:100%}
+
+/* ===== HEADER ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:1rem clamp(1.2rem,5vw,4rem);transition:.4s}
+header.scrolled{background:rgba(216,216,200,.92);backdrop-filter:blur(14px);box-shadow:0 10px 40px -20px rgba(92,58,40,.25)}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:#fff;transition:color .4s}
+.logo .lg-sub{display:block;font-size:.42em;font-weight:700;letter-spacing:.34em;text-transform:uppercase;opacity:.75;margin-top:2px}
+header.scrolled .logo{color:var(--ink)}
+.logo .mark{display:flex;align-items:center;flex:none;background:transparent}
+.logo .mark svg{width:19px;height:19px}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a{color:rgba(255,255,255,.92);text-decoration:none;font-size:.92rem;font-weight:600;transition:.3s}
+header.scrolled nav a{color:var(--ink)}
+nav a:hover{color:var(--brand-yellow)}
+nav a.active{color:var(--brand-yellow)}
+nav a.cta{border:2px solid var(--brand-yellow);padding:.45rem 1.1rem;border-radius:999px}
+nav a.cta:hover{background:var(--brand-yellow);color:var(--ink)}
+#burger{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;z-index:120;transition:color .4s}
+header.scrolled #burger{color:var(--ink)}
+@media(max-width:820px){
+  #burger{display:block}
+  nav{position:fixed;top:0;right:-300px;width:300px;height:100vh;background:var(--brand-stone);
+    flex-direction:column;justify-content:center;gap:.9rem;transition:right .5s var(--ease);
+    box-shadow:-20px 0 60px -30px rgba(92,58,40,.4);z-index:110}
+  nav.open{right:0}
+  nav a, header.scrolled nav a{color:var(--ink)!important;font-size:1.15rem}
+}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:88vh;min-height:560px;display:flex;align-items:center;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(92,58,40,.42) 0%,rgba(92,58,40,.18) 45%,rgba(216,216,200,.65) 100%)}
+.hero-copy{position:relative;z-index:2;padding:0 clamp(1.2rem,7vw,7rem);max-width:720px}
+.hero-copy .kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;
+  font-weight:700;color:var(--brand-yellow);margin-bottom:1.1rem}
+.hero-copy .kicker::before{content:"";width:34px;height:2px;background:var(--brand-yellow)}
+.hero-copy h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.06;color:#fff}
+.hero-copy h1 em{color:var(--brand-green-light)}
+.hero-copy p{margin-top:1.1rem;font-size:1.12rem;color:rgba(255,255,255,.92);max-width:560px}
+
+/* ===== SECTION HEADS ===== */
+section.block{padding:clamp(3.5rem,8vw,6.5rem) clamp(1.2rem,5vw,4rem)}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 3.2rem}
+.sec-tag{display:inline-block;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--accent-text);
+  border:1.5px solid var(--accent-text);border-radius:999px;padding:.35rem 1rem;margin-bottom:1rem}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12}
+.sec-head p{margin-top:1rem;color:rgba(92,58,40,.75);font-size:1.05rem}
+
+/* ===== VIDEO LIST (original layout: stacked rows, thumb + text) ===== */
+.res-list{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:2.2rem}
+.res-card{display:flex;gap:1.8rem;align-items:center;background:#fff;border:1px solid rgba(92,58,40,.10);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease)}
+.res-card:nth-child(even){flex-direction:row-reverse}
+.res-card:hover{transform:translateY(-6px);box-shadow:0 34px 70px -28px rgba(92,58,40,.32)}
+.res-thumb{position:relative;flex:0 0 46%;aspect-ratio:16/9;overflow:hidden;display:block}
+.res-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);display:block}
+.res-card:hover .res-thumb img{transform:scale(1.06)}
+.res-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(92,58,40,0) 55%,rgba(92,58,40,.35));opacity:.6;transition:.4s}
+.res-play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(92,58,40,.5);transition:.4s var(--ease)}
+.res-play svg{width:26px;height:26px;fill:var(--brand-green);margin-left:3px}
+.res-card:hover .res-play{transform:translate(-50%,-50%) scale(1.12);background:var(--brand-green)}
+.res-card:hover .res-play svg{fill:#fff}
+.res-body{flex:1;padding:1.6rem 1.8rem 1.6rem 0}
+.res-card:nth-child(even) .res-body{padding:1.6rem 0 1.6rem 1.8rem}
+.res-num{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--accent-text)}
+.res-body h3{font-family:var(--font-display);font-weight:600;font-size:1.55rem;line-height:1.18;margin:.3rem 0 .15rem}
+.res-sub{font-size:.95rem;color:rgba(92,58,40,.62);margin-bottom:.5rem}
+.res-body p.desc{font-size:.95rem;color:rgba(92,58,40,.76);line-height:1.58;margin-bottom:1rem}
+.watch-btn{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:700;color:#fff;text-decoration:none;
+  background:var(--brand-green);border-radius:999px;padding:.6rem 1.3rem;transition:.3s}
+.watch-btn:hover{background:var(--brand-green-bright);transform:translateY(-2px)}
+.watch-btn svg{width:17px;height:17px;fill:#fff}
+@media(max-width:820px){
+  .res-card,.res-card:nth-child(even){flex-direction:column;align-items:stretch}
+  .res-thumb{flex:none;width:100%}
+  .res-body,.res-card:nth-child(even) .res-body{padding:0 1.4rem 1.5rem}
+}
+
+/* ===== SCROLL REVEAL ===== */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv[data-delay="1"]{transition-delay:.12s}.rv[data-delay="2"]{transition-delay:.24s}
+
+/* ===== FOOTER ===== */
+footer{padding:3rem clamp(1.2rem,5vw,4rem) 2.5rem;text-align:center;border-top:1px solid rgba(92,58,40,.14)}
+.foot-logo{font-family:var(--font-display);font-weight:600;font-size:1.4rem}
+footer p{font-size:.85rem;opacity:.75;margin-top:.8rem}
+footer a{color:var(--accent-text);font-weight:700}
+
+@media(max-width:640px){
+  nav a:not(.cta){display:none}
+  .hero-copy{top:20%}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+}
+
+/* ===== JOIN PAGE ===== */
+nav a.active.cta{background:var(--brand-yellow);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.card{background:#fff;border:1px solid rgba(92,58,40,.10);border-radius:var(--radius);padding:1.8rem 1.6rem;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 34px 70px -28px rgba(92,58,40,.32)}
+.card h3{font-family:var(--font-display);font-weight:600;font-size:1.4rem;line-height:1.2;margin-bottom:.5rem}
+.card p{font-size:.97rem;color:rgba(59,36,22,.86);flex:1}
+.card .pick{margin-top:1.2rem;align-self:flex-start;font:inherit;font-weight:700;font-size:.9rem;color:#fff;background:var(--brand-green);
+  border:none;border-radius:999px;padding:.6rem 1.3rem;cursor:pointer;transition:.3s}
+.card .pick:hover{background:var(--brand-green-bright);transform:translateY(-2px)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:1100px;margin:0 auto}
+@media(max-width:820px){.two-col{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid rgba(92,58,40,.10);border-radius:var(--radius);padding:2rem 1.8rem;box-shadow:var(--shadow)}
+.panel h3{font-family:var(--font-display);font-weight:600;font-size:1.45rem;margin-bottom:.8rem}
+.panel p{font-size:.97rem;margin-bottom:.8rem}
+.checks{list-style:none}
+.checks li{position:relative;padding:.45rem 0 .45rem 2rem;font-size:.97rem;border-bottom:1px solid rgba(92,58,40,.08)}
+.checks li:last-child{border-bottom:none}
+.checks li::before{content:"";position:absolute;left:0;top:.62rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--brand-green)}
+.checks li::after{content:"";position:absolute;left:.4rem;top:.82rem;width:.3rem;height:.55rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.steps{list-style:none;counter-reset:s;max-width:820px;margin:0 auto}
+.steps li{counter-increment:s;position:relative;background:#fff;border-radius:var(--radius);padding:1.2rem 1.4rem 1.2rem 4.2rem;margin-bottom:1rem;
+  box-shadow:var(--shadow);border:1px solid rgba(92,58,40,.10)}
+.steps li::before{content:counter(s);position:absolute;left:1.2rem;top:50%;transform:translateY(-50%);width:2.1rem;height:2.1rem;border-radius:50%;
+  background:var(--brand-green);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps li b{display:block;font-family:var(--font-display);font-size:1.15rem;margin-bottom:.15rem}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;max-width:1100px;margin:1.6rem auto 0}
+.doc{display:flex;flex-direction:column;gap:.2rem;background:#fff;border:2px solid var(--brand-green);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  text-decoration:none;color:var(--ink);transition:.3s var(--ease)}
+.doc:hover{background:var(--brand-green);color:#fff;transform:translateY(-3px)}
+.doc b{font-family:var(--font-display);font-size:1.25rem}
+.doc span{font-size:.9rem;font-weight:600}
+.fine{max-width:820px;margin:1.4rem auto 0;font-size:.9rem;text-align:center;color:rgba(59,36,22,.8)}
+form.joinform{max-width:820px;margin:0 auto;background:#fff;border-radius:var(--radius);padding:2.2rem 2rem;box-shadow:var(--shadow);
+  border:1px solid rgba(92,58,40,.10)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:640px){.frow{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.fld label,.fld legend{font-size:.85rem;font-weight:700;letter-spacing:.02em}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:1rem;color:var(--ink);padding:.8rem 1rem;border:2px solid rgba(59,36,22,.5);
+  border-radius:12px;background:#fff;outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--brand-green)}
+.fld textarea{min-height:130px;resize:vertical}
+fieldset.fld{border:none;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.opts label{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.55rem 1rem;border:2px solid rgba(59,36,22,.5);
+  border-radius:999px;cursor:pointer}
+.opts input{accent-color:var(--brand-green);width:1.05rem;height:1.05rem}
+.opts label:has(input:checked){border-color:var(--brand-green);background:rgba(26,159,102,.10)}
+.sendbtn{font:inherit;font-weight:700;font-size:1.05rem;color:#fff;background:var(--brand-green);border:none;border-radius:999px;padding:.95rem 2.2rem;cursor:pointer;transition:.3s}
+.sendbtn:hover{background:var(--brand-green-bright);transform:translateY(-2px)}
+.hidden{display:none!important}
+#producer-only{border-top:1px dashed rgba(92,58,40,.3);margin-top:.6rem;padding-top:1rem}
+#sent{max-width:820px;margin:1.4rem auto 0;background:#fff;border-left:6px solid var(--brand-green);border-radius:12px;padding:1.2rem 1.4rem;box-shadow:var(--shadow)}
+#sent textarea{width:100%;min-height:170px;font:inherit;font-size:.9rem;padding:.8rem;border:1px solid rgba(92,58,40,.25);border-radius:10px;margin:.6rem 0}
+#sent button{font:inherit;font-weight:700;color:#fff;background:var(--brand-green);border:none;border-radius:999px;padding:.55rem 1.3rem;cursor:pointer}
+.direct{text-align:center;margin-top:1.6rem;font-size:1rem}
+.direct a{color:var(--accent-text);font-weight:700;text-decoration:underline}
+</style>
+<meta name="description" content="Sign up as a cattle, sheep or goat producer, ask about buying Omega Balance Natural Beef, or get in touch about licensing and partnerships. Read the producer affidavits before you apply.">
+<link rel="canonical" href="https://fixdeserts.com/join.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deserts to Grasslands">
+<meta property="og:title" content="Join In: Producers, Buyers, Partners and Licensing | Deserts to Grasslands">
+<meta property="og:description" content="Sign up as a cattle, sheep or goat producer, ask about buying Omega Balance Natural Beef, or get in touch about licensing and partnerships. Read the producer affidavits before you apply.">
+<meta property="og:url" content="https://fixdeserts.com/join.html">
+<meta property="og:image" content="https://fixdeserts.com/assets/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Join In: Producers, Buyers, Partners and Licensing | Deserts to Grasslands">
+<meta name="twitter:description" content="Sign up as a cattle, sheep or goat producer, ask about buying Omega Balance Natural Beef, or get in touch about licensing and partnerships. Read the producer affidavits before you apply.">
+<meta name="twitter:image" content="https://fixdeserts.com/assets/hero-poster.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "@id": "https://fixdeserts.com/join.html", "url": "https://fixdeserts.com/join.html", "name": "Join In: Producers, Buyers, Partners and Licensing | Deserts to Grasslands", "description": "Sign up as a cattle, sheep or goat producer, ask about buying Omega Balance Natural Beef, or get in touch about licensing and partnerships. Read the producer affidavits before you apply.", "isPartOf": {"@type": "WebSite", "url": "https://fixdeserts.com/", "name": "Deserts to Grasslands"}, "mainEntity": {"@type": "Organization", "name": "Deserts to Grasslands", "url": "https://fixdeserts.com/", "email": "infofixdeserts@gmail.com"}}</script>
+</head>
+<body>
+
+<header id="hdr">
+  <a href="/" style="text-decoration:none;color:inherit"><div class="logo">
+    <span class="mark"><img src="assets/d2g-logo.png" alt="Deserts to Grasslands" style="height:42px;width:auto;display:block"></span>
+    <span>Deserts&nbsp;to&nbsp;Grasslands&nbsp;<small class="lg-sub">Feeding the Future</small></span>
+  </div></a>
+  <button id="burger" aria-label="Menu">&#9776;</button>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/#science">Science</a>
+    <a href="/#method">The Method</a>
+    <a href="/#podcast">Podcast</a>
+    <a href="resources.html">Resources</a>
+    <a href="join.html" class="cta active">Join In</a>
+  </nav>
+</header>
+
+<section class="hero" id="top" style="height:72vh;min-height:500px">
+  <div class="hero-media">
+    <img src="assets/desert.jpg" alt="Desert landscape being regenerated into grassland">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-copy">
+    <span class="kicker rv">Join In</span>
+    <h1 class="rv" data-delay="1">Raise it. Buy it. Build it <em>with us.</em></h1>
+    <p class="rv" data-delay="2">Ranchers, shepherds, buyers and partners: tell us who you are and we will write back.</p>
+  </div>
+</section>
+
+<section class="block" id="who">
+  <div class="sec-head">
+    <span class="sec-tag rv">Who is this for</span>
+    <h2 class="rv" data-delay="1">Pick the door that <em>fits you</em></h2>
+    <p class="rv" data-delay="2">Every message lands in the same inbox and gets a personal reply.</p>
+  </div>
+  <div class="wrap who-grid">
+    <article class="card rv">
+      <h3>Producers</h3>
+      <p>You raise cattle, sheep or goats on forage and want to deliver to the Savory Neat Meat program. Start here.</p>
+      <button class="pick" data-type="producer" type="button">Sign up as a producer</button>
+    </article>
+    <article class="card rv" data-delay="1">
+      <h3>Buyers</h3>
+      <p>Restaurants, retailers, butchers and families who want Omega Balance Natural Beef on the plate.</p>
+      <button class="pick" data-type="buyer" type="button">Ask about buying</button>
+    </article>
+    <article class="card rv" data-delay="2">
+      <h3>Licensing and patents</h3>
+      <p>Omega Balanced Meat carries patents and licensing terms. Tell us about your operation and your region.</p>
+      <button class="pick" data-type="licensing" type="button">Ask about licensing</button>
+    </article>
+    <article class="card rv" data-delay="2">
+      <h3>Everyone else</h3>
+      <p>Researchers, press, land managers, investors and curious neighbors. Ask anything.</p>
+      <button class="pick" data-type="other" type="button">Say hello</button>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="producers" style="background:rgba(255,255,255,.35)">
+  <div class="sec-head">
+    <span class="sec-tag rv">Producer program</span>
+    <h2 class="rv" data-delay="1">The Savory Neat Meat <em>program</em></h2>
+    <p class="rv" data-delay="2">Savory Holistics LLC runs the program. Each delivery of cattle, sheep or goats comes with a sworn producer affidavit. Pork is not covered.</p>
+  </div>
+  <div class="two-col">
+    <div class="panel rv">
+      <h3>What the affidavit asks you to certify</h3>
+      <ul class="checks">
+        <li>Dam's milk only from birth to weaning, with no grain creep feed and no milk replacer that contains grain.</li>
+        <li>A 100% forage diet from weaning to delivery. No grain, no grain by-products, no urea or other non-protein nitrogen.</li>
+        <li>Continuous access to pasture or range in the growing season. No feedlot and no finishing ration. Winter feeding is hay or haylage only.</li>
+        <li>No antibiotics at any point in the animal's life, ionophores and medicated feed included.</li>
+        <li>No mRNA, DNA, viral-vector or other gene-based vaccines, and no emergency-use biologics.</li>
+        <li>No added hormones or growth promotants.</li>
+      </ul>
+    </div>
+    <div class="panel rv" data-delay="1">
+      <h3>If something slips</h3>
+      <p>Disclosing a problem does not sink the whole load. If one animal had a grain exposure, you list it, pull it from the shipment and deliver the rest.</p>
+      <h3 style="margin-top:1.2rem">What the form is</h3>
+      <p>The affidavit is a producer-side record of diet, health and vaccine history from birth to delivery. It supports a label claim for the program. It carries no USDA certification, and USDA does not approve producer affidavits.</p>
+      <p>It is signed under penalty of perjury and notarized, and it includes remedies for false statements. Read Part 9 before you sign.</p>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:3.4rem">
+    <h2 class="rv" style="font-size:clamp(1.6rem,3.4vw,2.3rem)">How to <em>get started</em></h2>
+  </div>
+  <ol class="steps">
+    <li class="rv"><b>Tell us about your herd</b>Use the form below. Share your species, head count, location and how the animals are raised today.</li>
+    <li class="rv"><b>We reply and issue the form</b>Savory Holistics fills in the return details and issues the affidavit that matches your species, one per delivery.</li>
+    <li class="rv"><b>Complete it and have it notarized</b>Fill in Parts 1 to 7, initial every item in Part 6, sign before a notary, and attach Exhibits A to G.</li>
+    <li class="rv"><b>Return the original plus one copy</b>Keep a copy for your records. Savory Holistics retains producer records for 6 years.</li>
+  </ol>
+
+  <div class="sec-head" style="margin-top:3.4rem;margin-bottom:0">
+    <h2 class="rv" style="font-size:clamp(1.6rem,3.4vw,2.3rem)">Read the forms <em>before you apply</em></h2>
+    <p class="rv">Each species has its own form. 27 pages, Revision 2.1. These are previews. Savory Holistics issues the working copy for each delivery.</p>
+  </div>
+  <div class="doc-grid">
+    <a class="doc rv" href="assets/forms/SH-GF-C01-cattle-affidavit.pdf" target="_blank" rel="noopener"><b>Cattle affidavit</b><span>Form SH-GF-C01 · Open the PDF →</span></a>
+    <a class="doc rv" data-delay="1" href="assets/forms/SH-GF-S01-sheep-affidavit.pdf" target="_blank" rel="noopener"><b>Sheep affidavit</b><span>Form SH-GF-S01 · Open the PDF →</span></a>
+    <a class="doc rv" data-delay="2" href="assets/forms/SH-GF-G01-goats-affidavit.pdf" target="_blank" rel="noopener"><b>Goats affidavit</b><span>Form SH-GF-G01 · Open the PDF →</span></a>
+  </div>
+  <p class="fine">Questions about a line on the form? Ask before you sign. Do not guess at an answer.</p>
+</section>
+
+<section class="block" id="contact">
+  <div class="sec-head">
+    <span class="sec-tag rv">Get in touch</span>
+    <h2 class="rv" data-delay="1">Send us <em>a message</em></h2>
+    <p class="rv" data-delay="2">Fill this in and your email app opens with the message ready to send to infofixdeserts@gmail.com.</p>
+  </div>
+
+  <form class="joinform rv" id="joinform" novalidate>
+    <div class="fld">
+      <label for="f-type">I am a</label>
+      <select id="f-type" name="type">
+        <option value="producer">Producer (cattle, sheep or goats)</option>
+        <option value="buyer">Buyer (restaurant, retailer, butcher or family)</option>
+        <option value="licensing">Licensing or partnership inquiry</option>
+        <option value="other">Researcher, press or other</option>
+      </select>
+    </div>
+    <div class="frow">
+      <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="fld"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <div class="frow">
+      <div class="fld"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="fld"><label for="f-org">Ranch or business name</label><input id="f-org" name="org" type="text" autocomplete="organization"></div>
+    </div>
+    <div class="fld"><label for="f-loc">City and state</label><input id="f-loc" name="loc" type="text" autocomplete="address-level2" placeholder="for example Alamogordo, NM"></div>
+
+    <div id="producer-only">
+      <fieldset class="fld">
+        <legend>Species you raise</legend>
+        <div class="opts">
+          <label><input type="checkbox" name="species" value="Cattle"> Cattle</label>
+          <label><input type="checkbox" name="species" value="Sheep"> Sheep</label>
+          <label><input type="checkbox" name="species" value="Goats"> Goats</label>
+        </div>
+      </fieldset>
+      <div class="frow">
+        <div class="fld"><label for="f-head">Approximate head ready to deliver</label><input id="f-head" name="head" type="text" inputmode="numeric" placeholder="for example 60"></div>
+        <div class="fld"><label for="f-when">Target delivery window</label><input id="f-when" name="when" type="text" placeholder="for example fall 2027"></div>
+      </div>
+    </div>
+
+    <div class="fld"><label for="f-msg">Your message</label><textarea id="f-msg" name="msg" placeholder="Tell us about your land, your animals or what you are looking for."></textarea></div>
+    <button class="sendbtn" type="submit">Open my email to send</button>
+  </form>
+
+  <div id="sent" class="hidden" role="status" aria-live="polite">
+    <b>Your email app should be open with the message filled in.</b>
+    <p style="font-size:.93rem;margin-top:.3rem">Press send there. If nothing opened, copy the text below and email it to <a href="mailto:infofixdeserts@gmail.com" style="color:var(--accent-text);font-weight:700">infofixdeserts@gmail.com</a>.</p>
+    <textarea id="sent-text" readonly></textarea>
+    <button type="button" id="copybtn">Copy message</button>
+  </div>
+
+  <p class="direct">Prefer to write directly? <a href="mailto:infofixdeserts@gmail.com">infofixdeserts@gmail.com</a></p>
+</section>
+
+<footer>
+  <div class="foot-logo"><img src="assets/d2g-logo.png" alt="Deserts to Grasslands" style="height:36px;width:auto;vertical-align:middle;margin-right:.6rem">Deserts to Grasslands</div>
+  <p>Copyright © 2026 Deserts to Grasslands. All rights reserved.</p>
+  <p>Feeding the Future · <a href="mailto:infofixdeserts@gmail.com">infofixdeserts@gmail.com</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+if(self!==top){top.location=self.location;}
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=document.getElementById('burger'), navEl=document.querySelector('nav');
+burger.addEventListener('click',()=>navEl.classList.toggle('open'));
+navEl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navEl.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ===== form: type switch, card shortcuts, mailto composer (no backend) ===== */
+const TO='infofixdeserts@gmail.com';
+const form=document.getElementById('joinform'), typeSel=document.getElementById('f-type');
+const prodBox=document.getElementById('producer-only');
+const LABEL={producer:'Producer sign-up',buyer:'Buyer inquiry',licensing:'Licensing or partnership inquiry',other:'General inquiry'};
+function syncType(){ prodBox.classList.toggle('hidden', typeSel.value!=='producer'); }
+typeSel.addEventListener('change',syncType); syncType();
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
+  typeSel.value=b.dataset.type; syncType();
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('f-name').focus({preventScroll:true}),600);
+}));
+if(location.hash==='#producer'){ typeSel.value='producer'; syncType(); }
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=n=>(form.elements[n].value||'').trim();
+  const name=v('name'), email=v('email');
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    (name?form.elements.email:form.elements.name).focus();
+    alert('Please add your name and a valid email so we can reply.'); return;
+  }
+  const t=typeSel.value, L=[];
+  L.push('Type: '+LABEL[t]); L.push('Name: '+name); L.push('Email: '+email);
+  if(v('phone')) L.push('Phone: '+v('phone'));
+  if(v('org')) L.push('Ranch or business: '+v('org'));
+  if(v('loc')) L.push('Location: '+v('loc'));
+  if(t==='producer'){
+    const sp=[...form.querySelectorAll('input[name=species]:checked')].map(c=>c.value).join(', ');
+    if(sp) L.push('Species: '+sp);
+    if(v('head')) L.push('Approximate head: '+v('head'));
+    if(v('when')) L.push('Delivery window: '+v('when'));
+  }
+  if(v('msg')){ L.push(''); L.push(v('msg')); }
+  const subject='fixdeserts.com: '+LABEL[t]+' from '+name;
+  const text=L.join('\n');
+  document.getElementById('sent-text').value='To: '+TO+'\nSubject: '+subject+'\n\n'+text;
+  document.getElementById('sent').classList.remove('hidden');
+  document.getElementById('sent').scrollIntoView({behavior:'smooth',block:'center'});
+  location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
+});
+document.getElementById('copybtn').addEventListener('click',function(){
+  const ta=document.getElementById('sent-text'); ta.select();
+  (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).catch(()=>document.execCommand('copy'));
+  this.textContent='Copied';
+});
+</script>
+<script>window.SEO_OPS={ns:"fixdeserts.com",goatcounter:"https://fixdeserts.goatcounter.com/count",privacy:"/privacy.html",brand:"#1a9f66"}</script>
+<script src="/assets/seo.js" defer></script>
+</body>
+</html>

@@ -548,7 +548,7 @@ footer p{font-size:.85rem;opacity:.75;margin-top:1rem}
     <a href="#podcast">Podcast</a>
     <a href="#faq">FAQ</a>
     <a href="resources.html">Resources</a>
-    <a href="#join" class="cta">Join In</a>
+    <a href="join.html" class="cta">Join In</a>
   </nav>
 </header>
 
@@ -1079,10 +1079,11 @@ footer p{font-size:.85rem;opacity:.75;margin-top:1rem}
     <div class="final-cta rv">
       <h2>Healthy meat. Healthy people.<br>Living land.</h2>
       <p>Join the movement turning America's drylands back into grassland, one healthy, delicious steak at a time.</p>
-      <form class="sub-form">
-        <input type="email" placeholder="Your email address" required aria-label="Email">
+      <form class="sub-form" id="updates-form">
+        <input type="email" id="updates-email" placeholder="Your email address" required aria-label="Email">
         <button type="submit">Get Updates</button>
       </form>
+      <p class="contact-line" style="margin-top:1.6rem"><a class="btn btn-primary" style="text-decoration:none" href="join.html#producers">Sign up as a producer</a> <a class="btn btn-ghost" style="text-decoration:none" href="join.html#contact">Get in touch</a></p>
       <p class="contact-line">Questions or licensing: <a href="mailto:infofixdeserts@gmail.com">infofixdeserts@gmail.com</a></p>
     </div>
   </div>
@@ -1092,7 +1093,7 @@ footer p{font-size:.85rem;opacity:.75;margin-top:1rem}
   <div class="foot-logo"><img src="assets/d2g-logo.png" alt="Deserts to Grasslands" style="height:36px;width:auto;vertical-align:middle;margin-right:.6rem">
     Deserts to Grasslands
   </div>
-  <p>Healthy meat &amp; good health, with the beautiful side effect of restoring deserts.<br>Contact: <a class="foot-email" href="mailto:infofixdeserts@gmail.com">infofixdeserts@gmail.com</a><br>Copyright © 2026 Deserts to Grasslands. All rights reserved.<br><a href="privacy.html">Privacy</a></p>
+  <p>Healthy meat &amp; good health, with the beautiful side effect of restoring deserts.<br>Contact: <a class="foot-email" href="mailto:infofixdeserts@gmail.com">infofixdeserts@gmail.com</a><br>Copyright © 2026 Deserts to Grasslands. All rights reserved.<br><a href="join.html">Join In</a> &middot; <a href="privacy.html">Privacy</a></p>
 </footer>
 
 <script>
@@ -1179,10 +1180,12 @@ document.querySelectorAll('[data-count]').forEach(c=>countIo.observe(c));
   update();
 })();
 
-/* ===== subscribe form (no backend; local confirmation) ===== */
-document.querySelector('.sub-form').addEventListener('submit', function(e){
+/* ===== updates form: opens an email to the site inbox (no backend) ===== */
+document.getElementById('updates-form').addEventListener('submit', function(e){
   e.preventDefault();
-  this.querySelector('button').textContent='You\u2019re on the list ✦';
+  const em=document.getElementById('updates-email').value.trim();
+  location.href='mailto:infofixdeserts@gmail.com?subject='+encodeURIComponent('fixdeserts.com: add me to updates')+'&body='+encodeURIComponent('Please add this email to the updates list: '+em);
+  this.querySelector('button').textContent='Check your email app';
 });
 
 /* ===== FAQ open/close ===== */
